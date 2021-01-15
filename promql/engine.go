@@ -1800,7 +1800,7 @@ func (ev *evaluator) vectorSelectorSingle(it *storage.MemoizedSeriesIterator, no
 	if valueType == chunkenc.ValNone || t > refTime {
 		var ok bool
 		t, v, _, h, ok = it.PeekPrev()
-		if !ok || t < refTime-durationMilliseconds(ev.lookbackDelta) {
+		if !ok || t < refTime-durationMilliseconds(node.GetLookbackDelta(ev.lookbackDelta)) {
 			return 0, 0, nil, false
 		}
 	}
